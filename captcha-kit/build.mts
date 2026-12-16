@@ -65,11 +65,8 @@ function copyModels(sub: string): void {
   if (!existsSync(src)) return;
   ensure(dst);
 
-  // 优先级顺序即宿主加载顺序：beta 在前
-  const wanted = [
-    ['text_beta.onnx', 'charset_beta.json'],
-    ['text_old.onnx', 'charset_old.json'],
-  ];
+  // 仅复制经健康检查验证的 beta 组合（charset_old.json 存在大量脏字符，不再打入部署产物）
+  const wanted = [['text_beta.onnx', 'charset_beta.json']];
   let copiedBeta = false;
   for (const [model, charset] of wanted) {
     const m = join(src, model);

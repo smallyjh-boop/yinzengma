@@ -83,10 +83,10 @@ import { readFileSync } from 'node:fs';
 
 // 本地模型（免费/离线/低延迟/隐私）
 const local = new OnnxLocalProvider({
-  model: readFileSync('./models/text_old.onnx'),
-  charset: JSON.parse(readFileSync('./models/charset_old.json', 'utf8')),
+  model: readFileSync('./models/text_beta.onnx'),
+  charset: JSON.parse(readFileSync('./models/charset_beta.json', 'utf8')),
   createBackend: (src) => createBackend(src, { kind: 'node' }),
-  variant: 'old',
+  variant: 'beta',
 });
 
 // 远程大模型（复杂图兜底）

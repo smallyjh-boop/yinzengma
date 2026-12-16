@@ -9,6 +9,7 @@ ENV CK_HOST=0.0.0.0
 # 只拷贝源码（无 node_modules）
 COPY package.json tsconfig.json ./
 COPY src ./src
+COPY services ./services
 COPY policies ./policies
 COPY sdks ./sdks
 

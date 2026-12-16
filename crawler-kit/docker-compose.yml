@@ -67,16 +67,20 @@ services:
       - ./policies:/app/policies:ro
     restart: unless-stopped
 
-  # 现成的人机验证模块（captcha-kit 桌面宿主）
+  # 现成的人机验证模块（captcha-kit 桌面宿主，使用 Dockerfile 内置 CMD node server.js）
   captcha:
     image: captcha-kit:local
     build: { context: ../captcha-kit, dockerfile: Dockerfile }
-    command: ["node", "hosts/desktop/main.ts", "--port", "8080"]
     ports: ["8080:8080"]
     environment:
+      PORT: "8080"
       CK_CAPTCHA_API_KEY: "${CK_CAPTCHA_API_KEY:-}"
+      CAPTCHA_AI_BASE_URL: "${CAPTCHA_AI_BASE_URL:-}"
+      CAPTCHA_AI_API_KEY: "${CAPTCHA_AI_API_KEY:-}"
+      CAPTCHA_AI_MODEL: "${CAPTCHA_AI_MODEL:-}"
       OPENAI_BASE_URL: "${OPENAI_BASE_URL:-}"
       OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      OPENAI_MODEL: "${OPENAI_MODEL:-}"
     restart: unless-stopped
 
   prometheus:

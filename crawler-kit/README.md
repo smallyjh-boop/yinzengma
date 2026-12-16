@@ -297,7 +297,7 @@ node --test tests/kit-replay.test.ts        # 假 CDP 连接验证回放换算�
 
 启用本地 OCR 的前提（本机已按此配置）：
 
-1. `captcha-kit/node_modules/` 里放 `onnxruntime-node@1.19.2` + `onnxruntime-common@1.31.1`（1.31.x 的 win32 预编译在本机会加载即崩，1.19.2 正常）
+1. `captcha-kit/node_modules/` 里放 `onnxruntime-node@1.19.2` + `onnxruntime-common@1.19.2`（1.31.x 的 win32 预编译在本机会加载即崩，1.19.2 正常）
 2. 用 `text_beta.onnx` + `charset_beta.json`。`charset_old.json` 是坏数据（8209 项里 3897 项脏字符、无 A/K/a），宿主已加字符集健康检查，坏的字符集直接拒绝加载而不是静默吐逗号
 3. `text_beta` 大小写不敏感，响应里 `caseInsensitive: true` 会透传给 crawler-kit
 
