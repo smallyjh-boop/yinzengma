@@ -1,0 +1,29 @@
+{
+  "name": "crawler-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CrawlerKit - anti-ban crawling middleware (multi-client, proxy+fingerprint isolation)",
+  "engines": { "node": ">=22.6.0" },
+  "scripts": {
+    "test": "node --test --test-timeout=90000 tests/unit.test.ts tests/integration.test.ts tests/captcha.test.ts tests/e2e.test.ts tests/persist.test.ts tests/ja3.test.ts tests/kit-integration.test.ts tests/kit-replay.test.ts tests/kit-submit.test.ts tests/detect-evidence.test.ts tests/sse-ticket.test.ts tests/tenant-isolation.test.ts tests/click-semantic.test.ts tests/canvas-captcha.test.ts tests/observability.test.ts tests/deploy-layout.test.ts",
+    "test:all": "npm test && npm run test:joint",
+    "test:unit": "node --test --test-timeout=20000 tests/unit.test.ts tests/persist.test.ts tests/ja3.test.ts tests/kit-replay.test.ts tests/detect-evidence.test.ts tests/sse-ticket.test.ts",
+    "test:kit": "node --test --test-timeout=120000 tests/kit-integration.test.ts",
+    "test:joint": "node --test --test-timeout=90000 tests/joint.test.ts",
+    "joint:captcha": "node scripts/joint-captcha.mjs",
+    "smoke:real": "node scripts/smoke-real-site.mjs",
+    "bench:captcha": "node scripts/bench.mjs",
+    "bench:sweep": "node scripts/bench.mjs --sweep-n=60",
+    "bench:shard": "node scripts/bench-shard.mjs --shards=2 --per-shard=60 --conc=8",
+    "serve": "node src/cli/main.ts serve",
+    "worker": "node src/cli/main.ts worker",
+    "bridge": "node services/cdp-bridge/src/server.ts",
+    "sidecar": "node services/curl-impersonate/src/server.ts",
+    "doctor": "node src/cli/main.ts doctor",
+    "bench": "node src/cli/main.ts bench",
+    "lint:policy": "node src/cli/main.ts policy-lint",
+    "check:fp": "node src/cli/main.ts fingerprint"
+  },
+  "exports": { ".": "./src/index.ts" }
+}

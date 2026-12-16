@@ -1,0 +1,9 @@
+site_key: httpbin.example
+version: 1
+engine_preference: [http]
+required_tier: B
+geo: { country: SG, lang: "en-SG", tz: "Asia/Singapore" }
+concurrency: { per_ip: 1, per_asn: 4, total: 8 }
+rate: { per_ip_rpm: 30, site_rpm: 300, jitter: lognormal }
+rotation: { on_request_count: 100, on_error: 2, sticky_ttl: 20m }
+captcha: { provider: http, budget_usd_per_day: 2, enabled: false }

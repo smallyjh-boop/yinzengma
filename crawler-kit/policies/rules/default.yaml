@@ -1,0 +1,6 @@
+name: default
+classify: blocked
+any_of:
+  - { type: body_contains, any: ["Access Denied", "unusual traffic", "访问过于频繁"] }
+  - { type: redirect, contains: "/sorry/" }
+  - { type: status, in: [429, 451] }

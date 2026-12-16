@@ -1,0 +1,44 @@
+[
+  {
+    "bg": "slide_bg_0.png",
+    "piece": "slide_piece_0.png",
+    "gap_x": 148,
+    "gap_y": 49,
+    "piece_w": 52
+  },
+  {
+    "bg": "slide_bg_1.png",
+    "piece": "slide_piece_1.png",
+    "gap_x": 205,
+    "gap_y": 58,
+    "piece_w": 52
+  },
+  {
+    "bg": "slide_bg_2.png",
+    "piece": "slide_piece_2.png",
+    "gap_x": 96,
+    "gap_y": 58,
+    "piece_w": 52
+  },
+  {
+    "bg": "slide_bg_3.png",
+    "piece": "slide_piece_3.png",
+    "gap_x": 231,
+    "gap_y": 54,
+    "piece_w": 52
+  },
+  {
+    "bg": "slide_bg_4.png",
+    "piece": "slide_piece_4.png",
+    "gap_x": 172,
+    "gap_y": 53,
+    "piece_w": 52
+  },
+  {
+    "bg": "slide_bg_5.png",
+    "piece": "slide_piece_5.png",
+    "gap_x": 118,
+    "gap_y": 45,
+    "piece_w": 52
+  }
+]

@@ -1,0 +1,360 @@
+[
+  {
+    "file": "click_0.png",
+    "tier": "clean",
+    "count": 2,
+    "points": [
+      {
+        "x": 0.26875,
+        "y": 0.64375,
+        "shape": "circle"
+      },
+      {
+        "x": 0.753125,
+        "y": 0.55625,
+        "shape": "square"
+      }
+    ]
+  },
+  {
+    "file": "click_1.png",
+    "tier": "clean",
+    "count": 2,
+    "points": [
+      {
+        "x": 0.271875,
+        "y": 0.6375,
+        "shape": "circle"
+      },
+      {
+        "x": 0.7125,
+        "y": 0.5125,
+        "shape": "square"
+      }
+    ]
+  },
+  {
+    "file": "click_2.png",
+    "tier": "clean",
+    "count": 3,
+    "points": [
+      {
+        "x": 0.184375,
+        "y": 0.6375,
+        "shape": "circle"
+      },
+      {
+        "x": 0.546875,
+        "y": 0.4625,
+        "shape": "square"
+      },
+      {
+        "x": 0.83125,
+        "y": 0.49375,
+        "shape": "triangle"
+      }
+    ]
+  },
+  {
+    "file": "click_3.png",
+    "tier": "clean",
+    "count": 3,
+    "points": [
+      {
+        "x": 0.1875,
+        "y": 0.63125,
+        "shape": "circle"
+      },
+      {
+        "x": 0.51875,
+        "y": 0.41875,
+        "shape": "square"
+      },
+      {
+        "x": 0.8625,
+        "y": 0.36875,
+        "shape": "triangle"
+      }
+    ]
+  },
+  {
+    "file": "click_4.png",
+    "tier": "clean",
+    "count": 4,
+    "points": [
+      {
+        "x": 0.190625,
+        "y": 0.3125,
+        "shape": "circle"
+      },
+      {
+        "x": 0.490625,
+        "y": 0.1875,
+        "shape": "square"
+      },
+      {
+        "x": 0.796875,
+        "y": 0.26875,
+        "shape": "triangle"
+      },
+      {
+        "x": 0.13125,
+        "y": 0.81875,
+        "shape": "diamond"
+      }
+    ]
+  },
+  {
+    "file": "click_5.png",
+    "tier": "clean",
+    "count": 4,
+    "points": [
+      {
+        "x": 0.19375,
+        "y": 0.3125,
+        "shape": "circle"
+      },
+      {
+        "x": 0.4625,
+        "y": 0.3125,
+        "shape": "square"
+      },
+      {
+        "x": 0.828125,
+        "y": 0.20625,
+        "shape": "triangle"
+      },
+      {
+        "x": 0.15,
+        "y": 0.75,
+        "shape": "diamond"
+      }
+    ]
+  },
+  {
+    "file": "click_6.png",
+    "tier": "clean",
+    "count": 5,
+    "points": [
+      {
+        "x": 0.196875,
+        "y": 0.30625,
+        "shape": "circle"
+      },
+      {
+        "x": 0.5375,
+        "y": 0.29375,
+        "shape": "square"
+      },
+      {
+        "x": 0.859375,
+        "y": 0.29375,
+        "shape": "triangle"
+      },
+      {
+        "x": 0.16875,
+        "y": 0.68125,
+        "shape": "diamond"
+      },
+      {
+        "x": 0.475,
+        "y": 0.7625,
+        "shape": "cross"
+      }
+    ]
+  },
+  {
+    "file": "click_7.png",
+    "tier": "clean",
+    "count": 5,
+    "points": [
+      {
+        "x": 0.2,
+        "y": 0.30625,
+        "shape": "circle"
+      },
+      {
+        "x": 0.509375,
+        "y": 0.26875,
+        "shape": "square"
+      },
+      {
+        "x": 0.790625,
+        "y": 0.225,
+        "shape": "triangle"
+      },
+      {
+        "x": 0.1875,
+        "y": 0.7625,
+        "shape": "diamond"
+      },
+      {
+        "x": 0.490625,
+        "y": 0.825,
+        "shape": "cross"
+      }
+    ]
+  },
+  {
+    "file": "click_hard_lines_0.png",
+    "tier": "hard_lines",
+    "count": 3,
+    "points": [
+      {
+        "x": 0.4,
+        "y": 0.48125,
+        "shape": "circle"
+      },
+      {
+        "x": 0.5,
+        "y": 0.48125,
+        "shape": "square"
+      },
+      {
+        "x": 0.6,
+        "y": 0.48125,
+        "shape": "triangle"
+      }
+    ]
+  },
+  {
+    "file": "click_hard_lines_1.png",
+    "tier": "hard_lines",
+    "count": 4,
+    "points": [
+      {
+        "x": 0.35,
+        "y": 0.48125,
+        "shape": "circle"
+      },
+      {
+        "x": 0.45,
+        "y": 0.48125,
+        "shape": "square"
+      },
+      {
+        "x": 0.55,
+        "y": 0.48125,
+        "shape": "triangle"
+      },
+      {
+        "x": 0.65,
+        "y": 0.48125,
+        "shape": "diamond"
+      }
+    ]
+  },
+  {
+    "file": "click_hard_lines_2.png",
+    "tier": "hard_lines",
+    "count": 5,
+    "points": [
+      {
+        "x": 0.3,
+        "y": 0.4875,
+        "shape": "circle"
+      },
+      {
+        "x": 0.4,
+        "y": 0.4875,
+        "shape": "square"
+      },
+      {
+        "x": 0.5,
+        "y": 0.4875,
+        "shape": "triangle"
+      },
+      {
+        "x": 0.6,
+        "y": 0.4875,
+        "shape": "diamond"
+      },
+      {
+        "x": 0.7,
+        "y": 0.4875,
+        "shape": "cross"
+      }
+    ]
+  },
+  {
+    "file": "click_hard_invert_0.png",
+    "tier": "hard_invert",
+    "count": 3,
+    "points": [
+      {
+        "x": 0.3875,
+        "y": 0.525,
+        "shape": "circle"
+      },
+      {
+        "x": 0.5,
+        "y": 0.525,
+        "shape": "square"
+      },
+      {
+        "x": 0.6125,
+        "y": 0.525,
+        "shape": "triangle"
+      }
+    ]
+  },
+  {
+    "file": "click_hard_invert_1.png",
+    "tier": "hard_invert",
+    "count": 4,
+    "points": [
+      {
+        "x": 0.33125,
+        "y": 0.53125,
+        "shape": "circle"
+      },
+      {
+        "x": 0.44375,
+        "y": 0.53125,
+        "shape": "square"
+      },
+      {
+        "x": 0.55625,
+        "y": 0.53125,
+        "shape": "triangle"
+      },
+      {
+        "x": 0.66875,
+        "y": 0.53125,
+        "shape": "diamond"
+      }
+    ]
+  },
+  {
+    "file": "click_hard_invert_2.png",
+    "tier": "hard_invert",
+    "count": 5,
+    "points": [
+      {
+        "x": 0.275,
+        "y": 0.53125,
+        "shape": "circle"
+      },
+      {
+        "x": 0.3875,
+        "y": 0.53125,
+        "shape": "square"
+      },
+      {
+        "x": 0.5,
+        "y": 0.53125,
+        "shape": "triangle"
+      },
+      {
+        "x": 0.6125,
+        "y": 0.53125,
+        "shape": "diamond"
+      },
+      {
+        "x": 0.725,
+        "y": 0.53125,
+        "shape": "cross"
+      }
+    ]
+  }
+]

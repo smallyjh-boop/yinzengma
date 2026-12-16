@@ -1,0 +1,10 @@
+# 构建上下文排除项：只带构建需要的东西，模型体积大但必须带
+node_modules
+dist
+.cache
+.data
+*.log
+.git
+.chrome-profile
+fixtures/click/debug_*.png
+tests/fixtures/*.rgba.bin

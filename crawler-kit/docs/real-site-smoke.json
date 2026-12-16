@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-12-14T20:50:57.035Z",
+  "A": {
+    "target": "https://captcha.com/demos/features/captcha-demo.aspx",
+    "verdict": "captcha",
+    "verdictEvidence": "strong",
+    "image": {
+      "status": 200,
+      "bytes": 4936,
+      "contentType": "image/jpeg",
+      "pngMagic": false
+    },
+    "solved": {
+      "text": "38hB9",
+      "confidence": 0.8272867823081145,
+      "provider": "onnx-local:beta",
+      "elapsedMs": 60
+    },
+    "form": {
+      "action": "https://captcha.com/demos/features/captcha-demo.aspx",
+      "method": "POST",
+      "captchaField": "captchaCode",
+      "fieldCount": 6
+    },
+    "submit": {
+      "status": 200,
+      "captchaRotated": true
+    },
+    "correctnessVerified": false,
+    "correctnessNote": "该演示页只做预览、不回判定结果，无法在此站点证明答案正确；正确性由 fixture（6/6）与自建判分页（四题型）覆盖",
+    "elapsedMs": 1951,
+    "log": [
+      "抓页 HTTP 200，正文 45145B，会话 Cookie 已获取",
+      "判定 captcha（captcha_page，证据强度 strong）",
+      "取图 HTTP 200 image/jpeg 4936B（PNG 魔数=false）",
+      "求解 HTTP 200 text=\"38hB9\" conf=0.83 provider=onnx-local:beta",
+      "表单识别：action=https://captcha.com/demos/features/captcha-demo.aspx method=POST 验证码字段=captchaCode 字段数=6",
+      "提交 HTTP 200，返回 45145B，验证码已轮换（说明服务端处理了本次提交）"
+    ]
+  },
+  "B": {
+    "source": "https://placehold.co/320x80/png?text=<TEXT>",
+    "total": 6,
+    "pass": 6,
+    "accuracy": 1,
+    "results": [
+      {
+        "truth": "A7K9",
+        "got": "A7K9",
+        "ok": true,
+        "bytes": 2015,
+        "confidence": 0.9504303376984925,
+        "provider": "onnx-local:beta"
+      },
+      {
+        "truth": "3821",
+        "got": "3821",
+        "ok": true,
+        "bytes": 2007,
+        "confidence": 0.9978554518928944,
+        "provider": "onnx-local:beta"
+      },
+      {
+        "truth": "M4XZ",
+        "got": "M4xz",
+        "ok": true,
+        "bytes": 1985,
+        "confidence": 0.8718438456936614,
+        "provider": "onnx-local:beta"
+      },
+      {
+        "truth": "7B3Q",
+        "got": "7B3Q",
+        "ok": true,
+        "bytes": 2185,
+        "confidence": 0.9052466646438065,
+        "provider": "onnx-local:beta"
+      },
+      {
+        "truth": "96QD",
+        "got": "96QD",
+        "ok": true,
+        "bytes": 2286,
+        "confidence": 0.9779599406494742,
+        "provider": "onnx-local:beta"
+      },
+      {
+        "truth": "P2W8",
+        "got": "P2w8",
+        "ok": true,
+        "bytes": 2282,
+        "confidence": 0.9009417713372925,
+        "provider": "onnx-local:beta"
+      }
+    ],
+    "elapsedMs": 465,
+    "log": [
+      "ok   期望=A7K9 得到=A7K9 conf=0.95 2015B",
+      "ok   期望=3821 得到=3821 conf=1.00 2007B",
+      "ok   期望=M4XZ 得到=M4xz conf=0.87 1985B",
+      "ok   期望=7B3Q 得到=7B3Q conf=0.91 2185B",
+      "ok   期望=96QD 得到=96QD conf=0.98 2286B",
+      "ok   期望=P2W8 得到=P2w8 conf=0.90 2282B"
+    ],
+    "note": "第三方 CDN 实际渲染的图（非我们生成的 fixture），文本由我们指定 → 自带真值；模型大小写不敏感，按不敏感比对"
+  }
+}

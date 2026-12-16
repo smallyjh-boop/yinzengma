@@ -1,0 +1,17 @@
+# Dependencies & Build outputs
+node_modules/
+dist/
+
+# Runtime cache & data
+.cache/
+.data/
+.chrome-profile/
+
+# Logs & Environment
+*.log
+.env
+.env.local
+
+# Temporary debug outputs
+fixtures/click/debug_*.png
+_dim-probe*.mjs

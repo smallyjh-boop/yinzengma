@@ -1,0 +1,91 @@
+# 完整形态：网关 + HTTP worker + 浏览器 worker + CDP 桥 + 侧车 + 人机验证
+services:
+  gateway:
+    build: { context: ., dockerfile: Dockerfile }
+    ports: ["7788:7788"]
+    environment:
+      CK_PORT: "7788"
+      CK_HOST: "0.0.0.0"
+      CK_API_TOKEN: "${CK_API_TOKEN:-dev-token}"
+      CK_HMAC_SECRET: "${CK_HMAC_SECRET:-dev-secret}"
+      CK_CAPTCHA_ENDPOINT: "http://captcha:8080"
+      CK_CAPTCHA_ENABLED: "true"
+      CK_CAPTCHA_BUDGET_USD: "5"
+      CK_HTTP_SIDECAR: "http://sidecar:9300"
+      CK_BROWSER_BRIDGE: "http://bridge:9223"
+      CK_PROXY_SOURCES: ${CK_PROXY_SOURCES:-'[{"type":"direct"}]'}
+      CK_LOG_LEVEL: "info"
+      CK_METRICS: "true"
+    volumes:
+      - ck-data:/data
+      - ./policies:/app/policies:ro
+    depends_on: [sidecar, bridge]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:7788/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # curl-impersonate 侧车：真实 JA3/JA4。挂载真正的 curl-impersonate 二进制后自动启用
+  sidecar:
+    build: { context: ., dockerfile: Dockerfile }
+    command: ["node", "services/curl-impersonate/src/server.ts", "--port=9300", "--host=0.0.0.0"]
+    environment:
+      CK_CURL_BIN: "${CK_CURL_BIN:-}"
+      CK_SIDECAR_TOKEN: "${CK_SIDECAR_TOKEN:-}"
+    volumes:
+      - ${CURL_IMPERSONATE_DIR:-./deploy/curl-impersonate}:/opt/curl-impersonate:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9300/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # CDP 桥：把真实浏览器渲染暴露成 POST /ck/fetch
+  bridge:
+    build: { context: ., dockerfile: Dockerfile.browser }
+    command: ["sh", "-c", "chromium --headless=new --no-sandbox --disable-gpu --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 --user-data-dir=/tmp/chrome about:blank & sleep 3 && node services/cdp-bridge/src/server.ts --port=9223 --host=0.0.0.0 --endpoint=http://127.0.0.1:9222"]
+    shm_size: "2gb"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9223/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  worker-http:
+    build: { context: ., dockerfile: Dockerfile }
+    command: ["node", "src/cli/main.ts", "worker"]
+    environment:
+      CK_PROXY_SOURCES: ${CK_PROXY_SOURCES:-'[{"type":"direct"}]'}
+      CK_WORKER_CONCURRENCY: "16"
+      CK_HTTP_SIDECAR: "http://sidecar:9300"
+    volumes:
+      - ck-data:/data
+      - ./policies:/app/policies:ro
+    restart: unless-stopped
+
+  # 现成的人机验证模块（captcha-kit 桌面宿主）
+  captcha:
+    image: captcha-kit:local
+    build: { context: ../captcha-kit, dockerfile: Dockerfile }
+    command: ["node", "hosts/desktop/main.ts", "--port", "8080"]
+    ports: ["8080:8080"]
+    environment:
+      CK_CAPTCHA_API_KEY: "${CK_CAPTCHA_API_KEY:-}"
+      OPENAI_BASE_URL: "${OPENAI_BASE_URL:-}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    profiles: ["observability"]
+    ports: ["9090:9090"]
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    restart: unless-stopped
+
+volumes:
+  ck-data:

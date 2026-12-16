@@ -1,0 +1,14 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: crawlerkit
+    static_configs:
+      - targets: ["gateway:7788"]
+    metrics_path: /metrics
+
+# 建议告警（对应方案 06 章的 SLO 表）：
+#   ck_ban_rate > 0.08 for 15m     -> P1 熔断该站
+#   ck_fingerprint_drift_total > 0 -> P1 立刻回滚指纹表
+#   ck_queue_depth > 50000         -> P2 扩容 worker

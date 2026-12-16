@@ -1,0 +1,11 @@
+node_modules/
+.ck-data/
+.ck-profiles/
+.chrome-profile/
+*.log
+__pycache__/
+*.pyc
+.env
+results.jsonl
+deploy/curl-impersonate/*
+!deploy/curl-impersonate/README.md

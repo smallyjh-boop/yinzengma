@@ -1,0 +1,13 @@
+site_key: example.com
+version: 1
+engine_preference: [http, headless]
+required_tier: C
+geo: { country: US, lang: "en-US", tz: "America/New_York" }
+concurrency: { per_ip: 1, per_asn: 4, total: 16 }
+rate: { per_ip_rpm: 20, site_rpm: 600, jitter: lognormal }
+rotation: { on_request_count: 50, on_error: 2, sticky_ttl: 30m }
+detect: rules/default.yaml
+captcha: { provider: http, budget_usd_per_day: 5, enabled: false }
+extractors:
+  - { name: title, type: css, expr: "h1" }
+callbacks: { url: "http://127.0.0.1:9000/hooks/ck", events: [done, blocked] }

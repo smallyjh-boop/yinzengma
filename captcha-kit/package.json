@@ -1,0 +1,38 @@
+{
+  "name": "captcha-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "通用人机验证核对模块：一核三端（桌面/Web/App），零第三方依赖核心",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "test": "node tests/smoke.ts && node tests/test-plan-b.ts",
+    "test:all": "node tests/conformance.ts && node tests/test-slide.ts --with-piece && node tests/test-text.ts && node tests/test-rotate-track.ts && node tests/test-click.ts && node tests/test-plan-b.ts && node tests/test-deploy.ts",
+    "test:click": "node tests/gen_click_fixtures.ts && node tests/test-click.ts",
+    "build": "node build.mts",
+    "build:core": "node build.mts --target=core",
+    "build:server": "node build.mts --target=server",
+    "build:web": "node build.mts --target=web",
+    "build:app": "node build.mts --target=app",
+    "serve": "node hosts/desktop/main.ts",
+    "doctor": "node scripts/doctor.mjs",
+    "typecheck": "node --experimental-strip-types --check core/types.ts"
+  },
+  "dependencies": {},
+  "optionalDependencies": {
+    "onnxruntime-node": "1.19.2",
+    "onnxruntime-common": "1.19.2"
+  },
+  "overrides": {
+    "onnxruntime-node": "1.19.2",
+    "onnxruntime-common": "1.19.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ]
+}

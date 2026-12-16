@@ -1,0 +1,26 @@
+[
+  {
+    "file": "rot_0.png",
+    "angle": 35
+  },
+  {
+    "file": "rot_1.png",
+    "angle": -52
+  },
+  {
+    "file": "rot_2.png",
+    "angle": 78
+  },
+  {
+    "file": "rot_3.png",
+    "angle": 140
+  },
+  {
+    "file": "rot_4.png",
+    "angle": -118
+  },
+  {
+    "file": "rot_5.png",
+    "angle": 22
+  }
+]
